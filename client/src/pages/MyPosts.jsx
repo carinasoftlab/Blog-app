@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { MY_POSTS, UPDATE_POST, DELETE_POST } from "../graphql/operations.js"
 
 export default function MyPosts() {
-  const { data, loading, error, refetch } = useQuery(MY_POSTS)
+  const { data, loading, error, refetch } = useQuery(MY_POSTS, { fetchPolicy: "cache-and-network" })
   const [updatePost] = useMutation(UPDATE_POST)
   const [deletePost] = useMutation(DELETE_POST)
   const [editingId, setEditingId] = useState(null)

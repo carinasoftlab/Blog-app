@@ -74,9 +74,9 @@ export default function PostsList() {
                   day: "numeric",
                 })}
               </time>
-              <span className="text-xs font-semibold text-emerald-600 opacity-0 group-hover:opacity-100 transition-opacity">
+              {/* <span className="text-xs font-semibold text-emerald-600 opacity-0 group-hover:opacity-100 transition-opacity">
                 Read →
-              </span>
+              </span> */}
             </div>
           </div>
         </motion.li>

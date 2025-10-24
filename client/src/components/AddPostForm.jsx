@@ -4,7 +4,7 @@
 import { useState } from "react"
 import { useMutation } from "@apollo/client"
 import { motion } from "framer-motion"
-import { ADD_POST, GET_POSTS } from "../graphql/operations.js"
+import { ADD_POST, GET_POSTS, MY_POSTS } from "../graphql/operations.js"
 
 export default function AddPostForm() {
   const [title, setTitle] = useState("")
@@ -15,6 +15,10 @@ export default function AddPostForm() {
       if (!newPost) return
       const existing = cache.readQuery({ query: GET_POSTS })
       cache.writeQuery({ query: GET_POSTS, data: { posts: [newPost, ...(existing?.posts ?? [])] } })
+      try {
+        const existingMy = cache.readQuery({ query: MY_POSTS })
+        cache.writeQuery({ query: MY_POSTS, data: { myPosts: [newPost, ...(existingMy?.myPosts ?? [])] } })
+      } catch {}
     },
   })
 
